@@ -1,0 +1,324 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manjhipur Festival — Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#05060a; --card:#0f1116; --accent:#ff9c1a; --accent2:#11c3ff; --muted:#98a0b3; --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef9;background:radial-gradient(1000px 400px at 10% 10%, rgba(17,195,255,0.04), transparent), radial-gradient(800px 300px at 90% 90%, rgba(255,156,26,0.03), transparent), var(--bg);}
+    .wrap{max-width:1100px;margin:36px auto;padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow: 0 6px 40px rgba(0,0,0,0.6);}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    .logo{font-weight:800;font-size:34px;color:var(--accent);letter-spacing:1px;text-shadow:0 2px 18px rgba(255,156,26,0.12)}
+    .subtitle{color:var(--accent2);font-weight:700;font-size:18px}
+    .layout{display:grid;grid-template-columns: 360px 1fr;gap:20px}
+    /* left panel */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;flex-direction:column;gap:10px}
+    .nav button{background:transparent;border:0;padding:12px 10px;border-radius:8px;color:var(--muted);text-align:left;font-weight:600;cursor:pointer}
+    .nav button.active{color:#fff;background:linear-gradient(90deg, rgba(17,195,255,0.06), rgba(255,156,26,0.03));box-shadow:inset 0 -1px 0 rgba(255,255,255,0.02)}
+    .hint{font-size:13px;color:var(--muted);margin-top:10px}
+    /* form card */
+    form{padding:18px;display:grid;gap:14px;}
+    .row{display:flex;gap:12px}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input[type=text],input[type=email],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:var(--card);color:#eaf4ff}
+    .input-inline{display:flex;gap:10px}
+    .section-title{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--accent);font-size:15px}
+    .sub{font-weight:700;color:var(--accent2)}
+    .events{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .event{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);cursor:pointer}
+    .event.selected{outline:2px solid rgba(17,195,255,0.12);box-shadow:0 6px 18px rgba(17,195,255,0.04)}
+    .small{font-size:12px;color:var(--muted)}
+    .actions{display:flex;gap:12px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ffbf5f);color:#081018}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:#fff}
+    .summary{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--muted);font-size:13px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);background:var(--glass);color:var(--muted);font-weight:700}
+    /* responsive */
+    @media (max-width:900px){.layout{grid-template-columns:1fr;}.logo{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">MANJHIPUR</div>
+      <div>
+        <div class="subtitle">Grand Tournament & Education Festival — Registration</div>
+        <div class="hint">Stylish single-file registration form (HTML/CSS/JS). Choose events, fill details, download or submit.</div>
+      </div>
+    </header><div class="layout">
+  <aside class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div style="font-weight:800;color:#fff">Registration Panel</div>
+      <div class="small">Event date: <strong>—</strong></div>
+    </div>
+    <div class="nav" role="tablist" aria-label="sections">
+      <button class="active" data-tab="events">Events</button>
+      <button data-tab="personal">Personal</button>
+      <button data-tab="school">School / Team</button>
+      <button data-tab="confirm">Confirm</button>
+    </div>
+    <div style="margin-top:12px" class="small">Tip: Click an event to add to your registration. Fill required fields and press <strong>Save & Download</strong>.</div>
+  </aside>
+
+  <main class="card">
+    <form id="regForm" autocomplete="off">
+      <!-- EVENTS TAB -->
+      <div data-panel="events">
+        <div class="section-title">Select category</div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button type="button" class="btn btn-ghost" data-category="Gaming">Gaming</button>
+          <button type="button" class="btn btn-ghost" data-category="Academic">Academic</button>
+          <button type="button" class="btn btn-ghost" data-category="Creative">Creative</button>
+          <button type="button" class="btn btn-ghost" data-category="Students">Students</button>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="sub">Available events (click to select)</div>
+          <div class="events" id="eventsGrid">
+            <!-- gaming -->
+            <div class="event" data-category="Gaming" data-key="PUBG">PUBG (Gaming)</div>
+            <div class="event" data-category="Gaming" data-key="FreeFire">Free Fire (Gaming)</div>
+            <div class="event" data-category="Gaming" data-key="LocalGames">Local Traditional Games</div>
+            <div class="event" data-category="Gaming" data-key="TypingTest">Typing Speed Test</div>
+            <div class="event" data-category="Gaming" data-key="MSOffice">MS Office Test</div>
+
+            <!-- academic -->
+            <div class="event" data-category="Academic" data-key="EnglishEssay">English Essay Writing</div>
+            <div class="event" data-category="Academic" data-key="UrduPoetry">Urdu Poetry Competition</div>
+            <div class="event" data-category="Academic" data-key="EngSpeaking">English Speaking & Conversation</div>
+            <div class="event" data-category="Academic" data-key="IslamicQuiz">Islamic History Quiz</div>
+
+            <!-- students -->
+            <div class="event" data-category="Students" data-key="MathsQuiz">Maths Quiz (school level)</div>
+
+            <!-- creative -->
+            <div class="event" data-category="Creative" data-key="PencilSketch">Pencil Sketch (no colors)</div>
+            <div class="event" data-category="Creative" data-key="BikeRepair">Bike Repair Competition</div>
+
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+          <div class="small">Selected: <span id="selectedCount">0</span></div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="clearSelection">Clear</button>
+            <button type="button" class="btn btn-primary" data-next="personal">Next: Personal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONAL TAB -->
+      <div data-panel="personal" style="display:none">
+        <div class="section-title">Personal Information</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label for="fullName">Full name *</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Aisha Khan" required>
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="text" placeholder="e.g. 16">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" required>
+          </div>
+          <div>
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" type="text" placeholder="03xx-xxxxxxx">
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <label for="notes">Any notes / accessibility requirements</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Allergies, mobility, team members..."></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div class="small">Fields marked * are required</div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" data-prev="events">Back</button>
+            <button type="button" class="btn btn-primary" data-next="school">Next: School/Team</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHOOL / TEAM TAB -->
+      <div data-panel="school" style="display:none">
+        <div class="section-title">School / Team (optional)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label for="school">School / Institution</label>
+            <input id="school" name="school" type="text" placeholder="e.g. Govt High School" />
+          </div>
+          <div>
+            <label for="teamSize">Team size (if applicable)</label>
+            <input id="teamSize" name="teamSize" type="text" placeholder="e.g. 3" />
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <label for="teamMembers">Team members (comma separated names)</label>
+          <input id="teamMembers" name="teamMembers" type="text" placeholder="Ali, Sara, Usman" />
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div class="small">You can register for multiple events. Make sure team members are listed if team event.</div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" data-prev="personal">Back</button>
+            <button type="button" class="btn btn-primary" data-next="confirm">Next: Confirm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIRM TAB -->
+      <div data-panel="confirm" style="display:none">
+        <div class="section-title">Confirm & Submit</div>
+        <div class="summary" id="summaryBox">
+          <strong>Summary will appear here after filling details.</strong>
+          <div class="small" style="margin-top:8px">Check all details carefully before downloading or submitting.</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:12px;align-items:center">
+          <button type="button" class="btn btn-primary" id="saveDownload">Save & Download JSON</button>
+          <button type="submit" class="btn btn-ghost">Submit Registration</button>
+          <button type="button" class="btn" id="resetAll">Reset Form</button>
+        </div>
+        <div style="margin-top:10px" class="small">(This demo does not connect to a backend. Use the JSON to send to your server or email.)</div>
+      </div>
+
+    </form>
+  </main>
+</div>
+
+<footer>
+  <div class="chips">
+    <div class="chip">Multiple cash prizes</div>
+    <div class="chip">Winners = Cash prizes</div>
+  </div>
+  <div>Made stylish — single HTML file</div>
+</footer>
+
+  </div> <script>
+    // Simple UI logic: tab navigation and selection
+    const tabs = document.querySelectorAll('.nav button');
+    const panels = document.querySelectorAll('[data-panel]');
+    const eventsGrid = document.getElementById('eventsGrid');
+    const selected = new Set();
+    const selectedCount = document.getElementById('selectedCount');
+
+    function showPanel(name){
+      panels.forEach(p=>p.style.display = p.getAttribute('data-panel') === name ? 'block' : 'none');
+      // mark active tab
+      tabs.forEach(b=> b.classList.toggle('active', b.getAttribute('data-tab') === name));
+    }
+
+    // init - map buttons
+    document.querySelectorAll('[data-next]').forEach(b=> b.addEventListener('click', e=> showPanel(b.getAttribute('data-next'))));
+    document.querySelectorAll('[data-prev]').forEach(b=> b.addEventListener('click', e=> showPanel(b.getAttribute('data-prev'))));
+
+    tabs.forEach(btn => btn.addEventListener('click', ()=> showPanel(btn.getAttribute('data-tab'))));
+
+    // event selection
+    eventsGrid.addEventListener('click', e=>{
+      const el = e.target.closest('.event');
+      if(!el) return;
+      const key = el.getAttribute('data-key');
+      if(selected.has(key)){
+        selected.delete(key); el.classList.remove('selected');
+      } else { selected.add(key); el.classList.add('selected'); }
+      selectedCount.textContent = selected.size;
+      updateSummary();
+    });
+
+    document.getElementById('clearSelection').addEventListener('click', ()=>{
+      document.querySelectorAll('.event.selected').forEach(it=>it.classList.remove('selected'));
+      selected.clear(); selectedCount.textContent = 0; updateSummary();
+    });
+
+    // category filter buttons
+    document.querySelectorAll('[data-category]').forEach(btn=> btn.addEventListener('click', ()=>{
+      const cat = btn.getAttribute('data-category');
+      document.querySelectorAll('.event').forEach(ev => ev.style.display = ev.getAttribute('data-category') === cat ? 'block' : 'none');
+    }));
+
+    // show all events on load
+    showPanel('events');
+
+    // form handling
+    const form = document.getElementById('regForm');
+    function gatherData(){
+      return {
+        fullName: form.fullName.value.trim(),
+        age: form.age.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        notes: form.notes.value.trim(),
+        school: form.school.value.trim(),
+        teamSize: form.teamSize.value.trim(),
+        teamMembers: form.teamMembers.value.trim(),
+        events: Array.from(selected)
+      };
+    }
+
+    function updateSummary(){
+      const data = gatherData();
+      const s = document.getElementById('summaryBox');
+      s.innerHTML = `
+        <div style="font-weight:800;color:var(--accent)">Name:</div><div>${escapeHtml(data.fullName || '<em>Not provided</em>')}</div>
+        <div style="margin-top:8px;font-weight:800;color:var(--accent2)">Selected events (${data.events.length}):</div>
+        <div class=\"small\">${data.events.length ? data.events.map(e=>'<strong>'+escapeHtml(e)+'</strong>').join(', ') : '<em>None selected</em>'}</div>
+        <div style=\"margin-top:8px\"><span style=\"font-weight:800\">Email:</span> ${escapeHtml(data.email||'<em>Not provided</em>')}</div>
+        <div style=\"margin-top:6px\"><span style=\"font-weight:800\">School / Team:</span> ${escapeHtml(data.school||data.teamMembers||'<em>None</em>')}</div>
+      `;
+    }
+
+    function escapeHtml(s){ return (s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // download JSON
+    document.getElementById('saveDownload').addEventListener('click', ()=>{
+      const data = gatherData();
+      if(!data.fullName || !data.email){ alert('Full name and email are required before saving.'); showPanel('personal'); return; }
+      if(data.events.length===0){ if(!confirm('No events selected. Save anyway?')) return; }
+      const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = (data.fullName || 'registration') + '_manjhipur.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // form submit (demo)
+    form.addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      const data = gatherData();
+      // minimal validation
+      if(!data.fullName || !data.email){ alert('Please fill full name and email before submitting.'); showPanel('personal'); return; }
+      if(data.events.length===0){ if(!confirm('You have not selected any event. Submit anyway?')) return; }
+      // In real app: send data to server via fetch
+      alert('Registration submitted (demo). Check downloaded JSON or copy from console.');
+      console.log('Registration data:', data);
+    });
+
+    document.getElementById('resetAll').addEventListener('click', ()=>{
+      if(!confirm('Reset everything?')) return;
+      form.reset(); document.querySelectorAll('.event.selected').forEach(it=>it.classList.remove('selected')); selected.clear(); selectedCount.textContent = 0; updateSummary(); showPanel('events');
+    });
+
+    // update summary on input changes
+    ['fullName','email','phone','school','teamMembers'].forEach(id=> document.getElementById(id).addEventListener('input', updateSummary));
+
+    // initial summary
+    updateSummary();
+  </script></body>
+</html>
